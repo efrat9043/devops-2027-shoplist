@@ -1,8 +1,13 @@
+
 name: ShopList CI
 
 on:
   push:
     branches: [main]
+
+permissions:
+  contents: read      # read the code
+  packages: write 
 
 jobs:
   test:
@@ -22,3 +27,5 @@ jobs:
 
       - name: Chart - helm lint
         run: helm lint helm/shoplist
+
+      
